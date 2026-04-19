@@ -1,11 +1,8 @@
 import { MouseEvent, useEffect } from "react";
-
-interface IProps {
-  closeModal: () => void;
-  children: React.ReactNode;
-}
+import { IProps } from "@/coman/interface/interface";
 
 export const Modal = ({ children, closeModal }: IProps) => {
+
   const closeByClick = (event: MouseEvent<HTMLElement>) => {
     if (event.target === event.currentTarget) {
       closeModal();
@@ -30,7 +27,7 @@ export const Modal = ({ children, closeModal }: IProps) => {
   return (
     <div
       onClick={closeByClick}
-      className="fixed inset-0 bg-black/50 flex items-center justify-center"
+      className="fixed inset-0 bg-black/50 flex items-center justify-center "
     >
       <div className="bg-white text-black p-6 rounded-xl relative min-w-[300px]">
         <button

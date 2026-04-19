@@ -1,9 +1,6 @@
-interface SearchBarProps {
-  value: string;
-  onChange: (value: string) => void;
-}
+import { SearchBarAndFilterProps } from "@/coman/interface/interface";
 
-export const SearchBar = ({ value, onChange }: SearchBarProps) => {
+export const SearchBar = ({ value, onChange }: SearchBarAndFilterProps) => {
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     onChange(event.target.value);
   };

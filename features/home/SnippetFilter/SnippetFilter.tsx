@@ -1,9 +1,7 @@
-interface SnippetFilterProps {
-  value: string;
-  onChange: (value: string) => void;
-}
+import { SearchBarAndFilterProps } from "@/coman/interface/interface";
 
-export const SnippetFilter = ({ value, onChange }: SnippetFilterProps) => {
+export const SnippetFilter = ({ value, onChange }: SearchBarAndFilterProps) => {
+
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     onChange(event.target.value);
   };

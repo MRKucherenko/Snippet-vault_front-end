@@ -1,22 +1,10 @@
 import { Modal } from "@/coman/components/Modal/Modal";
-import { useState } from "react";
 import { AddSnippetForm } from "./components/AddSnippetForm/AddSnippetForm";
+import { AddSnippetFormProps } from "@/coman/interface/interface";
+import { useAddSnippet } from "./useAddSnippet";
 
-interface AddSnippetProps {
-  onSuccess: () => void;
-}
-
-export const AddSnippet = ({ onSuccess }: AddSnippetProps) => {
-  const [isShowModal, setIsShowModal] = useState(false);
-
-  const toggleModal = () => {
-    setIsShowModal(!isShowModal);
-  };
-
-  const handleSuccess = () => {
-    toggleModal();
-    onSuccess();
-  };
+export const AddSnippet = (props: AddSnippetFormProps) => {
+  const { isShowModal, toggleModal, handleSuccess } = useAddSnippet(props);
 
   return (
     <>

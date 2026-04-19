@@ -5,7 +5,7 @@ interface PaginationProps {
 
 export const Pagination = ({ page, onPageChange }: PaginationProps) => {
   return (
-    <div className="flex items-center justify-center gap-4 p-4">
+    <div className="flex items-center justify-center gap-4 p-4 z-0">
       <button
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}

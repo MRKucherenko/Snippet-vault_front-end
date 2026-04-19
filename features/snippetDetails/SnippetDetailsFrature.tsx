@@ -1,39 +1,11 @@
 "use client";
-import axios from "axios";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Snippet } from "@/coman/interface/interface";
 import { Modal } from "@/coman/components/Modal/Modal";
 import { SnippetUpdateForm } from "./SnippetUpdateForm/SnippetUpdateForm";
+import { useSnippetDetailsFrature } from "./useSnippetDetailsFrature";
 
 export const SnippetDetailsFeature = () => {
-  const { id } = useParams();
-  const [data, setData] = useState<Snippet | null>(null);
-  const [isShowModal, setIsShowModal] = useState(false);
-  const [isUpdateData, setIsUpdateData] = useState(false);
-
-  useEffect(() => {
-    const getSnippetById = async () => {
-      const { data } = await axios.get<Snippet>(
-        `https://snippet-vault-back-end.onrender.com/snippet/${id}`,
-      );
-      setData(data);
-    };
-    getSnippetById();
-  }, [isUpdateData, isShowModal]);
-
-  const toggleUpdateData = () => {
-    setIsUpdateData(!isUpdateData);
-  };
-
-  const handelDelete = async () => {
-    await axios.delete(`https://snippet-vault-back-end.onrender.com/snippet/${id}`);
-    toggleUpdateData();
-  };
-
-  const toggleModal = () => {
-    setIsShowModal(!isShowModal);
-  };
+  const { data, isShowModal, toggleModal, handleDelete, handleBack } =
+    useSnippetDetailsFrature();
 
   return (
     <>
@@ -51,8 +23,8 @@ export const SnippetDetailsFeature = () => {
         <section>
           <h2 className="sr-only">Tags</h2>
           <ul className="flex flex-wrap gap-2">
-            {data?.tags?.map((tag) => (
-              <li key={tag}>
+            {data?.tags?.map((tag, index) => (
+              <li key={index}>
                 <span className="px-2 py-1 text-xs bg-gray-100 rounded-md">
                   {tag}
                 </span>
@@ -79,7 +51,7 @@ export const SnippetDetailsFeature = () => {
 
         <section className="flex gap-2 pt-2">
           <button
-            onClick={handelDelete}
+            onClick={handleDelete}
             className="px-4 py-2 text-sm text-white bg-red-500 rounded-lg hover:bg-red-600 transition"
           >
             Delete
@@ -92,6 +64,12 @@ export const SnippetDetailsFeature = () => {
             Update
           </button>
         </section>
+        <button
+          onClick={handleBack}
+          className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 transition p-4"
+        >
+          ← Back
+        </button>
       </article>
 
       {isShowModal && (

@@ -1,88 +1,22 @@
-import axios from "axios";
-import React, { ReactHTMLElement, useState } from "react";
+import { SnippetForm } from "@/coman/interface/interface";
+import { useSnippetUpdateForm } from "./useSnippetUpdateForm";
 
-export enum SnippetType {
-  LINK = "link",
-  NOTE = "note",
-  COMMAND = "command",
-}
-
-export interface Snippet {
-  id?: string;
-  newTitle?: string;
-  newContent?: string;
-  newTags?: string[];
-  newType?: SnippetType;
-  NewCreatedAt?: string;
-  updatedAt?: string;
-  toggleModal: () => void;
-}
-
-export const SnippetUpdateForm = ({
-  id,
-  newTitle,
-  newContent,
-  newTags,
-  newType,
-  toggleModal,
-}: Snippet) => {
-  const [title, setTitle] = useState(newTitle);
-  const [content, setContent] = useState(newContent);
-  const [tags, setTags] = useState(newTags?.join(" "));
-  const [type, setType] = useState(newType);
-
-  const handelClick = (
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
-  ) => {
-    const { value, name } = event.target;
-
-    switch (name) {
-      case "title":
-        setTitle(value);
-        return;
-
-      case "content":
-        setContent(value);
-        return;
-
-      case "tags":
-        setTags(value);
-        return;
-
-      case "type":
-        setType(value as SnippetType);
-        return;
-
-      default:
-        return;
-    }
-  };
-
-  const handelSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    await axios.patch(`https://snippet-vault-back-end.onrender.com/snippet/${id}`, {
-      title,
-      content,
-      type,
-      tags: tags!.split(","),
-    });
-    toggleModal();
-  };
+export const SnippetUpdateForm = (props: SnippetForm) => {
+  const { title, content, tags, type, handleChange, handleSubmit } =
+    useSnippetUpdateForm(props);
 
   const inputStyle =
     "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black";
 
   return (
-    <form onSubmit={handelSubmit} className="flex flex-col gap-3 w-[300px]">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3 w-[300px]">
       <input
         className={inputStyle}
         type="text"
         value={title}
         name="title"
         placeholder="Title"
-        onChange={handelClick}
+        onChange={handleChange}
       />
 
       <textarea
@@ -91,7 +25,7 @@ export const SnippetUpdateForm = ({
         name="content"
         placeholder="Content"
         rows={4}
-        onChange={handelClick}
+        onChange={handleChange}
       />
 
       <input
@@ -100,21 +34,21 @@ export const SnippetUpdateForm = ({
         type="text"
         name="tags"
         placeholder="Tags"
-        onChange={handelClick}
+        onChange={handleChange}
       />
 
       <select
         className={inputStyle}
         name="type"
         value={type}
-        onChange={handelClick}
+        onChange={handleChange}
       >
         <option value="" disabled>
           Select type
         </option>
-        <option value="Link">Link</option>
-        <option value="Note">Note</option>
-        <option value="Command">Command</option>
+        <option value="link">Link</option>
+        <option value="note">Note</option>
+        <option value="command">Command</option>
       </select>
 
       <button
